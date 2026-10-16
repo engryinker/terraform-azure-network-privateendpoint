@@ -28,14 +28,14 @@ variable "private_endpoints" {
     enable_telemetry                           = optional(bool)
     network_interface_name                     = string
     subnet_resource_id                         = string
-    application_security_group_association_ids = optional(set(string), null)
+    application_security_group_association_ids = optional(set(string), [])
     lock                                       = optional(any, null)
     role_assignments                           = optional(any, null)
     subresource_names                          = optional(list(string), null)
     private_connection_resource_id             = string
-    ip_configurations                          = optional(any, null)
+    ip_configurations                          = optional(any, {})
     private_dns_zone_group_name                = optional(string, null)
-    private_dns_zone_resource_ids              = optional(list(string), null)
+    private_dns_zone_resource_ids              = optional(list(string), [])
     private_service_connection_name            = optional(string, null)
   }))
   default = {}
