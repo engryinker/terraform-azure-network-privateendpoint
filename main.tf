@@ -7,12 +7,12 @@ module "private_endpoint" {
   version  = "0.2.0"
   for_each = var.private_endpoints
 
-  name                                       = each.value.name
+  name                                       = local.private_endpoints_names[each.key]
   location                                   = var.location
   resource_group_name                        = var.resource_group_name
-  tags                                       = coalesce(each.value.tags, var.tags)
+  tags                                       = local.private_endpoints_tags[each.key]
   enable_telemetry                           = coalesce(each.value.enable_telemetry, var.enable_telemetry)
-  network_interface_name                     = each.value.network_interface_name
+  network_interface_name                     = each.value.network_interface_name != null ? each.value.network_interface_name : "${local.private_endpoints_names[each.key]}-nic"
   subnet_resource_id                         = each.value.subnet_resource_id
   application_security_group_association_ids = each.value.application_security_group_association_ids
   lock                                       = each.value.lock
